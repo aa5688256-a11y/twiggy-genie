@@ -1,7 +1,13 @@
 # Twiggy Genie
 
 Food-ordering agent with a commerce backend, an MCP server and a web chat.
+**Live app:** https://twiggy-genie-apen.onrender.com  
+**MCP endpoint:** https://twiggy-genie-apen.onrender.com/mcp  
+Tested with MCP Inspector: search, add to cart, preview and place order.
 
+The free server sleeps after 15 minutes idle, so the first request takes about a minute. Accounts, tokens and orders reset when it restarts.
+
+To get a test token, send the POST request under "Test token" to https://twiggy-genie-apen.onrender.com/api/eval/token
 ## Run
 
 ```
@@ -40,4 +46,4 @@ python evals/run.py 30
 
 ## Not built yet
 
-Order history memory, live tracking push, token-by-token streaming, bonus features, public deployment.
+Order history memory, live tracking push, token-by-token streaming, bonus features.
