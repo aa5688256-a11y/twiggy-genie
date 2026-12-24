@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genie · Twiggy</title>
+<style>body{font:15px system-ui;margin:auto;max-width:900px;padding:16px}main{display:flex;gap:16px;flex-wrap:wrap}main[hidden]{display:none}section{flex:2;min-width:280px}aside{flex:1;min-width:220px;border-left:3px solid #e8590c;padding-left:12px}input,select,button{font:inherit;padding:8px;margin:3px}#log div{white-space:pre-wrap;margin:8px 0}.tool{font:12px monospace;opacity:.6}.you{font-weight:600}</style>
+<h2>🧞 Twiggy Genie</h2>
+<form id="auth"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (8+)" required minlength="8"><br>
+<select name="city"><option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai<option>Pune</select><select name="diet"><option>veg<option>nonveg<option>jain<option>eggetarian</select><input name="allergens" placeholder="Allergens, comma separated"><input name="budget" type="number" value="500"><input name="address" placeholder="Address"><br><button value="signup">Sign up</button><button value="login" formnovalidate>Log in</button></form>
+<main id="app" hidden><section><div id="log"></div><form id="chat"><input id="q" placeholder="Something spicy under ₹300" required><button>Send</button></form></section><aside><h3>Cart</h3><div id="cart">Empty</div></aside></main>
+<script>
+let token;const $=s=>document.querySelector(s),H=()=>({'Content-Type':'application/json',Authorization:'Bearer '+token});
+const line=(t,c)=>{const d=document.createElement('div');d.textContent=t;d.className=c||'';$('#log').append(d);d.scrollIntoView()};
+$('#auth').onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));b.allergens=b.allergens.split(',').map(x=>x.trim()).filter(Boolean);b.budget=+b.budget||500;
+const r=await fetch('/api/'+e.submitter.value,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await r.json();if(!r.ok)return alert(j.error||JSON.stringify(j.detail));token=j.token;$('#auth').hidden=true;$('#app').hidden=false;cart()};
+async function cart(){const c=await(await fetch('/api/cart',{headers:H()})).json();$('#cart').innerText=c.items.length?[c.restaurant,...c.items.map(i=>`${i.quantity} × ${i.name}  ₹${i.price*i.quantity}`),'Total ₹'+c.total].join('\n'):'Empty'}
+$('#chat').onsubmit=async e=>{e.preventDefault();const m=$('#q').value;$('#q').value='';line(m,'you');
+const r=await fetch('/api/chat',{method:'POST',headers:H(),body:JSON.stringify({message:m})}),rd=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='';
+for(;;){const{value,done}=await rd.read();if(done)break;buf+=value;const parts=buf.split('\n\n');buf=parts.pop();for(const p of parts){const v=JSON.parse(p.slice(6));if(v.type==='tool'){line('→ '+v.name+' '+JSON.stringify(v.args),'tool');cart()}else if(v.text)line(v.text)}}cart()};
+</script>
