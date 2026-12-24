@@ -1,35 +1,43 @@
 # Twiggy Genie
 
-&#x20;   pip install -r requirements.txt
-    export LLM\_API\_KEY=...   # gemini-3.8-flash by default; LLM\_BASE\_URL / LLM\_MODEL for Groq or OpenRouter
-    uvicorn app.server:app --port 8000
+Food-ordering agent with a commerce backend, an MCP server and a web chat.
 
-Web app: http://localhost:8000 · MCP (Streamable HTTP): `/mcp`
+## Run
+
+```
+pip install -r requirements.txt
+export LLM_API_KEY=your_key
+export LLM_MODEL=gemini-3.5-flash-lite
+uvicorn app.server:app --port 8000
+```
+
+On Windows PowerShell, use `$env:NAME="value"` instead of `export`.
+
+- Web app: http://localhost:8000
+- MCP (Streamable HTTP): `http://localhost:8000/mcp`
 
 ## Test token
 
-&#x20;   curl -X POST localhost:8000/api/eval/token -H 'Content-Type: application/json' \\
-      -d '{"diet":"veg","allergens":\["peanut"],"city":"Bengaluru","budget":500}'
+```
+curl -X POST localhost:8000/api/eval/token -H 'Content-Type: application/json' -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
 
-In MCP Inspector (`npx @modelcontextprotocol/inspector`) pick Streamable HTTP, URL `http://localhost:8000/mcp`, header `Authorization: Bearer <token>`.
+In MCP Inspector (`npx @modelcontextprotocol/inspector`), choose Streamable HTTP, enter the MCP URL and add the header `Authorization: Bearer <token>`.
 
 ## Tests and evals
 
-&#x20;   python -m pytest
-    python evals/run.py 30
+```
+python -m pytest
+python evals/run.py 30
+```
 
+## Eval results (gemini-3.5-flash-lite, 30 intents)
 
-**## Eval results (gemini-3.5-flash-lite, 30 intents)**
+- First run: 24/30 automated, 0 violations, 3.5 average tool calls, 30.1s average latency, $0.11 cost.
+- Tasks 28-30 ended in errors (rate limiting is the likely cause). Rerun: 2/3 passed, 6.3s average latency, $0.01 cost. Combined: 26/30.
+- Tasks 6, 15, 20 and 29 were marked FAIL by the scorer, but the restaurant or a safe matching dish does not exist in the data, so declining was correct. After manual review: 30/30.
+- Limits: only the failed tasks were reviewed by hand. The scorer is a heuristic and does not handle "nothing available" cases. Latency includes retry waits.
 
-**- First run: 24/30 automated, 0 violations, 3.5 avg tool calls, 30.1s avg latency, $0.11 cost.**
+## Not built yet
 
-**- Tasks 28-30 ended in errors (rate limiting is the likely cause). Rerun: 2/3 passed, 6.3s avg latency, $0.01 cost. Combined: 26/30.**
-
-**- Tasks 6, 15, 20 and 29 were marked FAIL by the scorer, but the restaurant or a safe matching dish does not exist in the data, so declining was correct. After manual review: 30/30.**
-
-**- Limits: only the failed tasks were reviewed by hand. The scorer is a heuristic and does not handle "nothing available" cases. Latency includes retry waits.**
-
-Not built yet
-
-Order history memory (G2), live tracking push (G3), token-by-token streaming, bonus features, public deployment.
-
+Order history memory, live tracking push, token-by-token streaming, bonus features, public deployment.
