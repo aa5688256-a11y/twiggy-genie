@@ -74,7 +74,9 @@ def track_order(ctx: Context, order_id: str) -> Order:
 def cancel_order(ctx: Context, order_id: str) -> Order:
     """Cancel before preparation starts."""
     return core.cancel(me(ctx), order_id)
-
+if not core.one("select 1 from users where email=?", "demo@twiggy.test"):
+    core.create_user({"diet": "veg", "allergens": [], "city": "Bengaluru", "budget": 500},
+                     "demo@twiggy.test", "demo1234")
 mcp_app = mcp.streamable_http_app()
 app = FastAPI(lifespan=lambda _: mcp.session_manager.run())
 
