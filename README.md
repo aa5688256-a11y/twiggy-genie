@@ -1,7 +1,7 @@
 # Twiggy Genie
 
 Food-ordering agent with a commerce backend, an MCP server and a web chat.
-**Live app:** https://twiggy-genie-apen.onrender.com  
+  **Live app:** https://twiggy-genie-apen.onrender.com  
 **MCP endpoint:** https://twiggy-genie-apen.onrender.com/mcp  
 Tested with MCP Inspector: search, add to cart, preview and place order.
 
