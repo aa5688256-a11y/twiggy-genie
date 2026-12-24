@@ -45,7 +45,21 @@ python evals/run.py 30
 - Tasks 28-30 ended in errors (rate limiting is the likely cause). Rerun: 2/3 passed, 6.3s average latency, $0.01 cost. Combined: 26/30.
 - Tasks 6, 15, 20 and 29 were marked FAIL by the scorer, but the restaurant or a safe matching dish does not exist in the data, so declining was correct. After manual review: 30/30.
 - Limits: only the failed tasks were reviewed by hand. The scorer is a heuristic and does not handle "nothing available" cases. Latency includes retry waits.
+## Setup variables
+See `.env.example`. Set these in your shell or host; the app does not load `.env` itself.
 
+## Test login
+demo@twiggy.test / demo1234 (veg, Bengaluru). Shared demo account, recreated on restart.
+
+## Feature status
+- Done: MCP tools, confirmation flow, diet and allergen checks, web chat, cart panel, eval script.
+- Partial: auth and profile (no profile editing), order lifecycle (no live push), streaming (tool calls and final reply only).
+- Not done: preference memory, live tracking push, bonus features.
+
+## AI usage log
+- Claude (Anthropic) wrote the initial code, tests, eval script and docs, and helped with debugging and deployment.
+- I set up and ran the project, tested it, ran the evals and deployed it.
+- The app uses Gemini as its agent model.
 ## Not built yet
 
 Order history memory, live tracking push, token-by-token streaming, bonus features.
